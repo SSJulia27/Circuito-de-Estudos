@@ -83,7 +83,10 @@ button.alt[disabled]{cursor:default}
 .ddi:hover{background:var(--bg)}
 .ddi span{flex:1}.ddi small{color:var(--muted)}
 .ddi input{width:auto;margin:0}
-.afsel{display:flex;flex-wrap:wrap;gap:6px}
+.afh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}.afh label{margin:0}
+.ddl.fix{position:static;box-shadow:none;max-height:none;height:392px;background:var(--bg)}
+.ddi small.done{color:var(--accent);font-weight:700}
+@media(max-width:720px){.ddl.fix{height:300px}}
 footer{color:var(--muted);font-size:.85rem;padding:20px 0 30px}
 
 section.v{display:none}section.v.on{display:block}
@@ -399,7 +402,8 @@ function tabRender(){
   $("tabBody").innerHTML=h}
 var AF=null;try{AF=JSON.parse(localStorage.getItem("cq-assf-v1")||"null")}catch(e){AF=null}
 function saveAf(){try{localStorage.setItem("cq-assf-v1",JSON.stringify(AF))}catch(e){}}
-function assList(){var c={};Q.forEach(function(q){c[q.ass]=(c[q.ass]||0)+1});return Object.keys(c).sort(function(a,b){return c[b]-c[a]||a.localeCompare(b)}).map(function(a){return{a:a,n:c[a]}})}
+function assList(){var c={},d={};Q.forEach(function(q){c[q.ass]=(c[q.ass]||0)+1;if(st[q.n]==="ok"||st[q.n]==="bad")d[q.ass]=(d[q.ass]||0)+1});
+  return Object.keys(c).sort(function(a,b){return (d[b]||0)-(d[a]||0)||c[b]-c[a]||a.localeCompare(b)}).map(function(a){return{a:a,n:c[a],f:d[a]||0}})}
 function afHas(a){return !AF||AF.indexOf(a)>=0}
 function afStats(){var ok=0,bad=0,n=0;Q.forEach(function(q){if(!afHas(q.ass))return;n++;if(st[q.n]==="ok")ok++;else if(st[q.n]==="bad")bad++});return{ok:ok,bad:bad,pend:n-ok-bad,n:n}}
 function arcP(R,r,a0,a1){var c=110,f=function(rad,a){return (c+rad*Math.sin(a)).toFixed(2)+" "+(c-rad*Math.cos(a)).toFixed(2)},L=(a1-a0)>Math.PI?1:0;
@@ -420,11 +424,10 @@ function donutHTML(){
    +'<p class="note" style="text-align:center">'+s.n+' questões e itens nos assuntos selecionados</p>'}
 function assFilterHTML(){
   var L=assList(),sel=AF?AF.length:L.length;
-  return '<label>Filtrar por assunto</label><details class="dd" id="afDD"><summary>'+(!AF?'Todos os assuntos ('+L.length+')':sel+' de '+L.length+' assuntos')+'</summary><div class="ddl">'
+  return '<div class="afh"><label>Filtrar por assunto</label><span class="note">'+(!AF?'Todos os '+L.length+' assuntos':sel+' de '+L.length+' assuntos')+' · feitas/total</span></div><div class="ddl fix" id="afList">'
    +'<div class="ddb"><button type="button" data-afall="1">Marcar todos</button><button type="button" data-afall="0">Limpar</button></div>'
-   +L.map(function(x){return '<label class="ddi"><input type="checkbox" data-af="'+esc(x.a)+'"'+(afHas(x.a)?' checked':'')+'><span>'+x.a+'</span><small>'+x.n+'</small></label>'}).join("")+'</div></details>'
-   +'<div class="afsel">'+(AF?(AF.length?AF.map(function(a){return '<span class="chip">'+esc(a)+'</span>'}).join(""):'<p class="note">Nenhum assunto selecionado.</p>'):'<p class="note">O gráfico considera todos os assuntos. Abra a lista para escolher só alguns.</p>')+'</div>'}
-function afRefresh(){var b=$("donutBox");if(b)b.innerHTML=donutHTML();var dd=$("afDD"),o=dd&&dd.open;if(dd){var w=dd.parentNode;w.innerHTML=assFilterHTML();if(o)$("afDD").open=true}}
+   +L.map(function(x){return '<label class="ddi"><input type="checkbox" data-af="'+esc(x.a)+'"'+(afHas(x.a)?' checked':'')+'><span>'+x.a+'</span><small'+(x.f?' class="done"':'')+'>'+x.f+'/'+x.n+'</small></label>'}).join("")+'</div>'}
+function afRefresh(){var b=$("donutBox");if(b)b.innerHTML=donutHTML();var l=$("afList");if(l){var y=l.scrollTop,w=l.parentNode;w.innerHTML=assFilterHTML();$("afList").scrollTop=y}}
 function progHTML(){
   var by={};
   Q.forEach(function(q){var o=by[q.ass]||(by[q.ass]={ok:0,bad:0,n:0});o.n++;if(st[q.n]==="ok")o.ok++;if(st[q.n]==="bad")o.bad++});
