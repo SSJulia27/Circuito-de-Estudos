@@ -107,6 +107,13 @@ h2.s{font-size:1.3rem;margin:26px 0 14px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}.panel h3{font-size:1.05rem;margin:0 0 14px}
 .row{margin-bottom:14px}.row .top{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:5px}
 .track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.fill{height:100%;background:var(--accent)}
+.pager{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 16px}
+.pager button{min-width:38px;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.pager button:hover:not([disabled]){border-color:var(--accent);color:var(--accent)}
+.pager button.cur{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pager button[disabled]{opacity:.4;cursor:default}.pager .gap{color:var(--muted);padding:0 2px}.pager .pgi{margin-left:auto;color:var(--muted);font-size:.9rem}
+.panel.pv{display:flex;flex-direction:column}.pv .list.scl{flex:1 1 0;min-height:170px}
+.list.scl{overflow-y:auto;padding-right:8px;scrollbar-width:thin}
 .list{list-style:none;margin:0;padding:0}.list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}.list li:last-child{border-bottom:0}
 .list small{color:var(--muted);display:block}.tag{font-weight:600;color:var(--accent);white-space:nowrap}.note{color:var(--muted);font-size:.85rem;margin:12px 0 0}
 .dados{margin:0 0 10px;padding:10px 14px;background:var(--bg);border-radius:6px;font-size:.95rem}.dados div{padding:1px 0}
@@ -199,8 +206,8 @@ table.t.w{width:100%}
   <h2 class="s">Resumo rápido</h2>
   <div class="two">
     <div class="panel"><h3>Seu progresso no banco de questões</h3><div id="homeProg"></div><p class="note">Calculado a partir do que você marcou como acertou ou errou neste navegador.</p></div>
-    <div class="panel"><h3>Provas disponíveis</h3>
-      <ul class="list"><li><span>CP-CEM/2018<small>Marinha do Brasil · Engenharia Elétrica</small></span><a class="tag" href="#questoes">10 questões</a></li>
+    <div class="panel pv"><h3>Provas disponíveis</h3>
+      <ul class="list scl"><li><span>CP-CEM/2018<small>Marinha do Brasil · Engenharia Elétrica</small></span><a class="tag" href="#questoes">10 questões</a></li>
       <li><span>CP-CEM/2020<small>Marinha do Brasil · Engenharia Elétrica</small></span><a class="tag" href="#questoes">10 questões</a></li>
       <li><span>CP-CEM/2021<small>Marinha do Brasil · Engenharia Elétrica</small></span><a class="tag" href="#questoes">10 questões</a></li>
       <li><span>CP-CEM/2022<small>Marinha do Brasil · Engenharia Elétrica</small></span><a class="tag" href="#questoes">10 questões</a></li>
@@ -266,6 +273,10 @@ var pf=$("fProva");pf.innerHTML='<option value="">Todas as provas</option>';Q.ma
 function txt(h){return h.replace(/<[^>]+>/g," ")}
 function fig(f){return '<figure class="fig"><img src="'+IMG[f.k]+'" alt="'+f.cap+'"><figcaption>'+f.cap+'</figcaption></figure>'}
 function L(a){return a.map(function(t,i){return "<li><b>"+String.fromCharCode(97+i)+")</b> "+t+"</li>"}).join("")}
+var PG=0,PER=10;
+function pager(tot){var np=Math.ceil(tot/PER);if(np<2)return "";var c=PG,h='<nav class="pager" aria-label="Páginas de questões">',b=function(p,l,dis,cur,al){return '<button data-pg="'+p+'"'+(dis?" disabled":"")+(cur?' class="cur" aria-current="page"':"")+(al?' aria-label="'+al+'"':"")+">"+l+"</button>"};
+  h+=b(c-1,"‹",c===0,0,"Página anterior");var ps=[],i;for(i=0;i<np;i++)if(i===0||i===np-1||Math.abs(i-c)<=2)ps.push(i);var last=-1;ps.forEach(function(p){if(p-last>1)h+='<span class="gap">…</span>';h+=b(p,p+1,0,p===c);last=p});
+  h+=b(c+1,"›",c===np-1,0,"Próxima página");h+='<span class="pgi">Página '+(c+1)+" de "+np+"</span></nav>";return h}
 function render(){
   var pv=$("fProva").value,a=$("fAss").value,s=$("fStat").value,b=$("fBusca").value.toLowerCase(),out="",n=0;
   Q.forEach(function(q){
@@ -273,7 +284,7 @@ function render(){
     if(pv&&q.prova!==pv)return;if(a&&q.ass!==a)return; if(s&&cur!==s)return;
     var full=txt([q.intro,(q.dados||[]).join(" "),q.pos||"",q.it.join(" "),(q.alt||[]).join(" ")].join(" ")).toLowerCase();
     if(b&&full.indexOf(b)<0)return;
-    n++;
+    n++;if(n<=PG*PER||n>PG*PER+PER)return;
     out+='<article class="q"><div class="meta"><span class="chip t">'+q.ass+'</span><span class="chip">'+q.prova+'</span><span class="chip">'+(q.ce?'Item ':String(q.num).charAt(0)==="D"?'Discursiva ':'Questão ')+(q.ce?q.num:String(q.num).replace("D",""))+'</span>'+(q.pts?'<span class="chip">'+q.pts+' pontos</span>':'')+(q.alt?'<span class="chip">'+(q.ce?'Certo ou errado':'Múltipla escolha')+'</span>':'')+(q.sg?'<span class="chip sg">Sem gabarito oficial</span>':'')+(q.anulada?'<span class="chip an">Anulada</span>':'')+'</div>'
     +(q.tx&&TX[q.tx]?'<details class="tx"><summary>'+TX[q.tx].t+'</summary><div class="txb">'+TX[q.tx].h+'</div></details>':'')
     +(q.ft===2?(q.fg||[]).map(fig).join(""):"")+(q.intro?'<p>'+q.intro+'</p>':'')+(q.ft===1?(q.fg||[]).map(fig).join(""):"")+(q.tab||"")
@@ -290,9 +301,11 @@ function render(){
       :(q.sg?'<p class="note">Esta prova não tem gabarito oficial; a resolução abaixo é própria.</p>':'')+'<ol>'+L(q.rs)+'</ol>')
     +(q.aviso?'<div class="warn">'+q.aviso+'</div>':'')+(q.rf||[]).map(fig).join("")+'</div></article>';
   });
-  $("lista").innerHTML=out||'<p class="empty">Nenhuma questão encontrada com esses filtros.</p>';
+  if(n&&PG*PER>=n){PG=Math.ceil(n/PER)-1;return render()}
+  var pgh=pager(n);
+  $("lista").innerHTML=out?pgh+out+pgh:'<p class="empty">Nenhuma questão encontrada com esses filtros.</p>';
   var c=counts();
-  $("stats").innerHTML="<span><b>"+n+"</b> de "+Q.length+" questões</span><span>Acertei: <b>"+c.ok+"</b></span><span>Errei: <b>"+c.bad+"</b></span><span>Pendentes: <b>"+(Q.length-c.ok-c.bad)+"</b></span>";
+  $("stats").innerHTML="<span><b>"+n+"</b> de "+Q.length+" questões"+(n>PER?" · mostrando "+(PG*PER+1)+"–"+Math.min(n,PG*PER+PER):"")+"</span><span>Acertei: <b>"+c.ok+"</b></span><span>Errei: <b>"+c.bad+"</b></span><span>Pendentes: <b>"+(Q.length-c.ok-c.bad)+"</b></span>";
 }
 function counts(){var ok=0,bad=0;Q.forEach(function(q){if(st[q.n]==="ok")ok++;if(st[q.n]==="bad")bad++});return{ok:ok,bad:bad}}
 function home(){
@@ -473,7 +486,7 @@ function planHTML(){
   return h}
 function newClick(t){
   t=(t.closest&&t.closest("[data-day],[data-cm],[data-tab],[data-alvo],[data-flt]"))||t;
-  if(t.dataset.flt!==undefined){$("fProva").value="";$("fBusca").value="";$("fStat").value=t.dataset.flt;$("fAss").value=t.dataset.ass||"";render();location.hash="#questoes";return true}
+  if(t.dataset.flt!==undefined){$("fProva").value="";$("fBusca").value="";$("fStat").value=t.dataset.flt;$("fAss").value=t.dataset.ass||"";PG=0;render();location.hash="#questoes";return true}
   if(t.dataset.cm){cm=new Date(cm.getFullYear(),cm.getMonth()+ +t.dataset.cm,1);homeCal();return true}
   if(t.dataset.day){selDay=selDay===t.dataset.day?"":t.dataset.day;homeCal();return true}
   if(t.dataset.tab){tab=t.dataset.tab;tabRender();return true}
@@ -515,8 +528,9 @@ document.addEventListener("change",function(e){var i=e.target.id;
   if(e.target.dataset&&e.target.dataset.af!==undefined){var a=e.target.dataset.af,L=assList().map(function(x){return x.a});if(!AF)AF=L.slice();
     if(e.target.checked){if(AF.indexOf(a)<0)AF.push(a)}else AF=AF.filter(function(x){return x!==a});if(AF.length===L.length)AF=null;saveAf();afRefresh();return}if(i==="uName"){PF.nome=e.target.value.trim().slice(0,40);savePf();userRender()}if(i==="uMeta"){PF.meta=Math.max(1,Math.min(100,parseInt(e.target.value,10)||5));savePf();userRender()}});
 document.addEventListener("click",onClick);
-["fProva","fAss","fStat"].forEach(function(i){$(i).addEventListener("change",render)});
-$("fBusca").addEventListener("input",render);
+["fProva","fAss","fStat"].forEach(function(i){$(i).addEventListener("change",function(){PG=0;render()})});
+$("fBusca").addEventListener("input",function(){PG=0;render()});
+$("lista").addEventListener("click",function(e){var t=e.target.closest("[data-pg]");if(!t||t.disabled)return;PG=+t.dataset.pg;render();var y=$("stats").getBoundingClientRect().top+window.scrollY-80;window.scrollTo({top:y,behavior:"smooth"})});
 window.addEventListener("hashchange",route);
 render();route();
 </script>
