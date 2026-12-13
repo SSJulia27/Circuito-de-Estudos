@@ -92,8 +92,8 @@ footer{color:var(--muted);font-size:.85rem;padding:20px 0 30px}
 section.v{display:none}section.v.on{display:block}
 .hero{padding:40px 0 24px}
 .hg{display:grid;grid-template-columns:1fr minmax(200px,260px);gap:40px;align-items:center}
-.hd{display:block;color:inherit;text-decoration:none;position:relative;left:-80px}.hd .donut{max-width:240px}.hd .donut path{stroke:var(--bg)}.hd .note{font-size:.8rem}.hd .dleg{font-size:.82rem}
-@media(max-width:760px){.hg{grid-template-columns:1fr}.hd{max-width:260px;margin:0 auto}}@media(max-width:1100px){.hd{left:0}}.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin:0 0 14px;max-width:20ch}
+.hd{display:block;color:inherit;text-decoration:none;position:relative;left:-80px;top:60px}.hd .donut{max-width:240px}.hd .donut path{stroke:var(--bg)}.hd .note{font-size:.8rem}.hd .dleg{font-size:.82rem}
+@media(max-width:760px){.hg{grid-template-columns:1fr}.hd{max-width:260px;margin:0 auto}}@media(min-width:761px){.hg{padding-bottom:84px}}@media(max-width:1100px){.hd{left:0}}@media(max-width:760px){.hd{top:0}}.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin:0 0 14px;max-width:20ch}
 .hero p{color:var(--muted);max-width:56ch;margin:0 0 24px;font-size:1.08rem}
 .btn{display:inline-block;padding:11px 20px;border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;margin-right:8px}
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -413,13 +413,13 @@ function afStats(all){var ok=0,bad=0,n=0;Q.forEach(function(q){if(!all&&!afHas(q
 function arcP(R,r,a0,a1){var c=110,f=function(rad,a){return (c+rad*Math.sin(a)).toFixed(2)+" "+(c-rad*Math.cos(a)).toFixed(2)},L=(a1-a0)>Math.PI?1:0;
   return "M"+f(R,a0)+" A"+R+" "+R+" 0 "+L+" 1 "+f(R,a1)+" L"+f(r,a1)+" A"+r+" "+r+" 0 "+L+" 0 "+f(r,a0)+" Z"}
 function donutHTML(all){
-  var s=afStats(all),R=104,r=56,seg=[["Acertos",s.ok,"#2e9e5b"],["Erros",s.bad,"#d64541"],["Pendentes",s.pend,"#2f7fb8"]],a=0,svg="",lab="";
+  var s=afStats(all),R=104,r=56,seg=[["Acertos",s.ok,"#2e9e5b"],["Erros",s.bad,"#d64541"],["Pendentes",s.pend,"var(--accent)","var(--accent-ink)"]],a=0,svg="",lab="";
   if(!s.n)svg='<circle cx="110" cy="110" r="80" fill="none" stroke="var(--line)" stroke-width="48"/>';
   seg.forEach(function(g){if(!g[1])return;var f=g[1]/s.n,a1=a+f*2*Math.PI;
     if(f>=0.9999)svg+='<circle cx="110" cy="110" r="80" fill="none" stroke="'+g[2]+'" stroke-width="48"/>';
     else svg+='<path d="'+arcP(R,r,a,a1)+'" fill="'+g[2]+'" stroke="var(--surface)" stroke-width="3"/>';
     if(f>=0.09){var m=(a+a1)/2,x=110+80*Math.sin(m),y=110-80*Math.cos(m);if(f>=0.9999){x=110;y=30}
-      lab+='<text x="'+x.toFixed(1)+'" y="'+(y-5).toFixed(1)+'" class="dl1">'+g[0].toUpperCase()+'</text><text x="'+x.toFixed(1)+'" y="'+(y+12).toFixed(1)+'" class="dl2">'+g[1]+'</text>'}
+      var fc=g[3]?' style="fill:'+g[3]+'"':'';lab+='<text x="'+x.toFixed(1)+'" y="'+(y-5).toFixed(1)+'" class="dl1"'+fc+'>'+g[0].toUpperCase()+'</text><text x="'+x.toFixed(1)+'" y="'+(y+12).toFixed(1)+'" class="dl2"'+fc+'>'+g[1]+'</text>'}
     a=a1});
   var r2=s.ok+s.bad,pa=r2?Math.round(100*s.ok/r2):null;
   return '<svg class="donut" viewBox="0 0 220 220" role="img" aria-label="Acertos '+s.ok+', erros '+s.bad+', pendentes '+s.pend+'">'+svg+lab
