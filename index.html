@@ -180,6 +180,55 @@ details.ap{background:var(--surface);border:1px solid var(--line);border-radius:
 table.t.w{width:100%}
 .bar2{display:grid;grid-template-columns:minmax(140px,230px) 1fr 54px;gap:10px;align-items:center;font-size:.9rem;margin:7px 0}.bar2 .tr{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar2 .tr i{display:block;height:100%;background:var(--accent)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}.kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}.kpi b{display:block;font-size:1.6rem}.kpi span{color:var(--muted);font-size:.85rem}
+
+.banks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:8px 0 16px}
+.bk{display:flex;flex-direction:column;gap:10px;text-align:left;padding:18px 20px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.bk.on{border:2px solid var(--accent);padding:17px 19px}.bk:hover{border-color:var(--accent)}
+.bkt{display:flex;justify-content:space-between;align-items:center;gap:10px}.bkt b{font-size:1.15rem}
+.pill{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted);white-space:nowrap}.pill.a{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.bks{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.88rem}
+.bk .track,.ar .track{display:block}.bk .fill,.ar .fill{display:block}
+.sess{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.sess>div{flex:1 1 420px;min-width:0}.sess p{margin:6px 0 10px;color:var(--muted)}
+.sl{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--signal)}
+.sn{font-size:1.4rem;font-weight:700;margin-top:4px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pills button{border-radius:999px;min-height:40px;padding:6px 16px}
+.pills button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+button.go{background:var(--signal);border:0;color:#1d1600;font-weight:700;font-size:1.02rem;padding:14px 26px;border-radius:10px}
+button.go[disabled]{opacity:.45;cursor:default}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:18px}
+.ar{display:flex;flex-direction:column;gap:8px;text-align:left;padding:14px 16px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.ar:hover,.ar.on{border-color:var(--accent)}.ar.on{box-shadow:0 0 0 1px var(--accent)}
+.art{display:flex;justify-content:space-between;gap:8px}.art span{color:var(--muted);font-size:.85rem}
+.ars{color:var(--muted);font-size:.78rem;line-height:1.35}
+.arst{font-size:.8rem;color:var(--muted)}.arst.ok{color:var(--ok)}.arst.w{color:var(--signal)}.arst.bad{color:var(--bad)}
+.fill.ok{background:var(--ok)}.fill.w{background:var(--signal)}.fill.bad{background:var(--bad)}
+details.lst{margin:0 0 16px}details.lst>summary{cursor:pointer;list-style:none;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:600;color:var(--accent)}
+details.lst>summary::-webkit-details-marker{display:none}details.lst>summary::before{content:"▸ ";display:inline-block;transition:transform .15s}details.lst[open]>summary::before{transform:rotate(90deg)}
+details.lst[open]>summary{margin-bottom:12px}
+.arf{display:inline-flex;align-items:center;gap:6px;color:var(--accent)}.arf button{padding:0 8px;line-height:1.6}
+.sx{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 14px}
+.sxx{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--muted);text-decoration:none}
+.segs{flex:1 1 240px;display:flex;gap:4px;min-width:0}.segs i{flex:1;height:8px;border-radius:99px;background:var(--line)}
+.segs i.ok{background:var(--ok)}.segs i.bad{background:var(--bad)}.segs i.cur{background:var(--accent)}
+.sxc{color:var(--muted);font-variant-numeric:tabular-nums}.sxs{color:var(--signal);font-weight:600}
+.sq1{padding:24px;font-size:1.04rem}.sq1 button.alt{min-height:48px;padding:12px 14px}
+.conf{display:flex;flex-direction:column;gap:8px;margin-top:6px}.conf .note{margin:0}
+.sfb{border-radius:10px;padding:14px 16px;margin-top:6px;border:1px solid}.sfb.ok{background:var(--okbg);border-color:var(--ok)}.sfb.bad{background:var(--badbg);border-color:var(--bad)}
+.sfb>b{font-size:1.08rem;margin-right:6px}.sfb.ok>b{color:var(--ok)}.sfb.bad>b{color:var(--bad)}.sres{margin-top:10px;font-size:.96rem}.sres p{margin:0 0 6px}
+.snav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.snav .note{margin:0}.snav.end{justify-content:flex-end;margin-bottom:24px}.snav .btn{margin:0}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin:24px 0 18px}.send h1{margin:4px 0}
+.er{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;font-size:.9rem}.er i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--bad)}.er span{flex:1}.er small{color:var(--signal);white-space:nowrap}
+.hm{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:4px;max-width:560px}.hm i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.hm i.h1{background:color-mix(in srgb,var(--accent) 35%,var(--line))}.hm i.h2{background:color-mix(in srgb,var(--accent) 65%,var(--line))}.hm i.h3{background:var(--accent)}
+.mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}
+.mp{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}.mp:hover{border-color:var(--accent)}
+.mp span{display:flex;flex-direction:column;min-width:0}.mp b{font-weight:600;font-size:.88rem}.mp small{color:var(--muted);font-size:.78rem}
+.lq{display:inline-block;flex:none;width:10px;height:28px;border-radius:3px;background:var(--line)}.lq.ok{background:var(--ok)}.lq.w{background:var(--signal)}.lq.bad{background:var(--bad)}
+.leg .lq{height:10px;margin-right:4px}
+.gx{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-style:dashed}.gx>div{flex:1 1 380px}.gx p{color:var(--muted)}
+label.ck{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:.92rem;color:var(--ink);min-height:44px;cursor:pointer}label.ck input{width:18px;height:18px;accent-color:var(--accent)}
+.kpi small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
 .uh{display:flex;gap:16px;align-items:center;margin:24px 0 18px}.av{flex:none;width:60px;height:60px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:1.6rem;font-weight:700}.cc a{font-size:.92rem}
 </style>
 </head>
@@ -277,7 +326,12 @@ table.t.w{width:100%}
 
 <section class="v" id="v-questoes">
   <h1>Banco de questões</h1>
-  <p class="sub">Engenharia Elétrica · resolva, confira a resolução e marque como acertou ou errou.</p>
+  <p class="sub">Escolha o banco, faça a sessão do dia ou escolha uma área. A lista completa fica guardada lá embaixo.</p>
+  <div class="banks" id="banks" role="group" aria-label="Banco de questões"></div>
+  <div class="sess" id="sessBox" aria-label="Sessão de hoje"></div>
+  <h2 class="s" id="areasT">Ou escolha uma área</h2>
+  <div class="areas" id="areas"></div>
+  <details class="lst" id="lstBox"><summary id="lstSum">Ver lista completa e filtros</summary>
   <div class="filters" role="search">
     <div><label for="fProva">Prova</label><select id="fProva"></select></div>
     <div><label for="fAss">Assunto</label><select id="fAss"></select></div>
@@ -287,7 +341,9 @@ table.t.w{width:100%}
   <details class="ap"><summary>Tabela de seno e cosseno (fornecida na prova)</summary><figure class="fig" id="trigFig"><img alt="Tabela de seno e cosseno"></figure></details>
   <div class="stats" id="stats"></div>
   <div id="lista"></div>
+  </details>
 </section>
+<section class="v" id="v-sessao"><div id="sessBody"></div></section>
 
 <section class="v" id="v-concursos"><h1>Concursos</h1><p class="sub">Próximos concursos, provas anteriores, assuntos mais cobrados e editais. Marque os que você quer fazer.</p>
   <div class="tabs" id="tabs"><button data-tab="lista" aria-pressed="true">Próximos concursos</button><button data-tab="provas" aria-pressed="false">Provas anteriores</button><button data-tab="assuntos" aria-pressed="false">Assuntos que mais caem</button><button data-tab="editais" aria-pressed="false">Editais</button></div>
@@ -318,7 +374,7 @@ function altBlock(q){
   }
   return h}
 var $=function(i){return document.getElementById(i)};
-var NAMES={resumos:"Banco de resumos"};var VIEWS=["inicio","questoes","concursos","usuario"];
+var NAMES={resumos:"Banco de resumos"};var VIEWS=["inicio","questoes","concursos","usuario","sessao"];
 var sel=$("fAss");sel.innerHTML='<option value="">Todos os assuntos</option>';
 Q.map(function(q){return q.ass}).filter(function(a,i,r){return r.indexOf(a)===i}).forEach(function(a){var o=document.createElement("option");o.value=o.textContent=a;sel.appendChild(o)});
 $("trigFig").firstChild.src=IMG.trig;
@@ -334,6 +390,7 @@ function render(){
   var pv=$("fProva").value,a=$("fAss").value,s=$("fStat").value,b=$("fBusca").value.toLowerCase(),out="",n=0;
   Q.forEach(function(q){
     var cur=st[q.n]||"none";
+    if(bank(q)!==BK)return;if(AR!==null&&!a&&AREAS[BK][AR][1].indexOf(q.ass)<0)return;
     if(pv&&q.prova!==pv)return;if(a&&q.ass!==a)return; if(s&&cur!==s)return;
     var full=txt([q.intro,(q.dados||[]).join(" "),q.pos||"",q.it.join(" "),(q.alt||[]).join(" ")].join(" ")).toLowerCase();
     if(b&&full.indexOf(b)<0)return;
@@ -357,14 +414,14 @@ function render(){
   if(n&&PG*PER>=n){PG=Math.ceil(n/PER)-1;return render()}
   var pgh=pager(n);
   $("lista").innerHTML=out?pgh+out+pgh:'<p class="empty">Nenhuma questão encontrada com esses filtros.</p>';
-  var c=counts();
-  $("stats").innerHTML="<span><b>"+n+"</b> de "+Q.length+" questões"+(n>PER?" · mostrando "+(PG*PER+1)+"–"+Math.min(n,PG*PER+PER):"")+"</span><span>Acertei: <b>"+c.ok+"</b></span><span>Errei: <b>"+c.bad+"</b></span><span>Pendentes: <b>"+(Q.length-c.ok-c.bad)+"</b></span>";
+  var c=bankStats(BK);
+  $("stats").innerHTML=(AR!==null&&!a?'<span class="arf">Área: <b>'+AREAS[BK][AR][0]+'</b><button data-arclr="1" aria-label="Limpar área">✕</button></span>':'')+"<span><b>"+n+"</b> de "+c.n+" questões de "+BNAME[BK].toLowerCase()+(n>PER?" · mostrando "+(PG*PER+1)+"–"+Math.min(n,PG*PER+PER):"")+"</span><span>Acertei: <b>"+c.ok+"</b></span><span>Errei: <b>"+c.bad+"</b></span><span>Pendentes: <b>"+(c.n-c.ok-c.bad)+"</b></span>";
 }
-function counts(){var ok=0,bad=0;Q.forEach(function(q){if(st[q.n]==="ok")ok++;if(st[q.n]==="bad")bad++});return{ok:ok,bad:bad}}
+function counts(){var ok=0,bad=0,n=0;Q.forEach(function(q){if(!inScope(q))return;n++;if(st[q.n]==="ok")ok++;if(st[q.n]==="bad")bad++});return{ok:ok,bad:bad,n:n}}
 function home(){
   var hd=$("heroDonut");if(hd)hd.innerHTML=donutHTML(true);
   var c=counts(),r=c.ok+c.bad,pr=Math.round(100*r/Q.length),pa=r?Math.round(100*c.ok/r):0;
-  $("homeProg").innerHTML='<div class="row"><div class="top"><span>Questões resolvidas</span><span>'+r+' de '+Q.length+'</span></div><div class="track"><div class="fill" style="width:'+pr+'%"></div></div></div>'
+  pr=Math.round(100*r/c.n);$("homeProg").innerHTML='<div class="row"><div class="top"><span>Questões resolvidas'+(PF.incG?'':' de elétrica')+'</span><span>'+r+' de '+c.n+'</span></div><div class="track"><div class="fill" style="width:'+pr+'%"></div></div></div>'
   +'<div class="row"><div class="top"><span>Taxa de acerto</span><span>'+(r?pa+'%':'sem dados')+'</span></div><div class="track"><div class="fill" style="width:'+pa+'%"></div></div></div>';
 }
 function route(){
@@ -373,21 +430,21 @@ function route(){
   var id=VIEWS.indexOf(h)>=0?h:"stub";
   VIEWS.concat("stub").forEach(function(v){$("v-"+v).classList.toggle("on",v===id)});
   if(id==="stub")$("stubT").textContent=NAMES[h]||"Página não encontrada";
-  if(id==="inicio"){home();homeCal()}if(id==="concursos")tabRender();if(id==="usuario")userRender();
-  [].forEach.call($("nav").children,function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  if(anc&&$(anc))$(anc).scrollIntoView();else window.scrollTo(0,0);
+  if(id==="inicio"){home();homeCal()}if(id==="concursos")tabRender();if(id==="usuario")userRender();if(id==="questoes")qHome();if(id==="sessao")sesRender();
+  [].forEach.call($("nav").children,function(a){if(a.getAttribute("href")==="#"+(h==="sessao"?"questoes":h))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(id==="questoes"&&GOLIST){GOLIST=false;$("lstBox").open=true;$("lstBox").scrollIntoView()}else if(anc&&$(anc))$(anc).scrollIntoView();else window.scrollTo(0,0);
 }
 function onClick(e){
   var t=e.target;
   if(t.dataset&&t.dataset.afall!==undefined){AF=t.dataset.afall==="1"?null:[];saveAf();afRefresh();return}
+  if(sesClick(t))return;
   if(newClick(t))return;
   if(t.tagName==="IMG"&&t.parentNode.classList.contains("fig")){t.parentNode.classList.toggle("z");return}
   var ab=t.closest&&t.closest("button.alt");
-  if(ab&&!ab.disabled){var k=+ab.dataset.n,qq=Q.filter(function(x){return x.n===k})[0],i=+ab.dataset.alt;SEL[k]=i;saveSel();
-    if(!qq.anulada){st[k]=(i===qq.gab)?"ok":"bad";LG[k]=key(TODAY)}save();saveLg();keepOpen();return}
+  if(ab&&!ab.disabled){var k=+ab.dataset.n,qq=Q.filter(function(x){return x.n===k})[0],i=+ab.dataset.alt;record(qq,i,null);keepOpen();return}
   if(t.dataset.clr){var k2=+t.dataset.clr;delete SEL[k2];saveSel();delete st[k2];delete LG[k2];save();saveLg();keepOpen();return}
   if(t.dataset.r){var r=$("res"+t.dataset.r),o=r.classList.toggle("open");t.setAttribute("aria-expanded",o);t.textContent=o?t.textContent.replace("Ver","Ocultar"):t.textContent.replace("Ocultar","Ver");return}
-  if(t.dataset.s){var k=t.dataset.n;st[k]=(st[k]===t.dataset.s)?"":t.dataset.s;save();if(st[k])LG[k]=key(TODAY);else delete LG[k];saveLg();
+  if(t.dataset.s){var k=t.dataset.n;st[k]=(st[k]===t.dataset.s)?"":t.dataset.s;save();if(st[k]){LG[k]=key(TODAY);ACT[LG[k]]=(ACT[LG[k]]||0)+1;saveAct()}else delete LG[k];saveLg();
     keepOpen()}
 }
 function keepOpen(){var y=window.scrollY,open=[].map.call(document.querySelectorAll(".res.open"),function(x){return x.id});render();
@@ -494,10 +551,10 @@ function tabRender(){
   $("tabBody").innerHTML=h}
 var AF=null;try{AF=JSON.parse(localStorage.getItem("cq-assf-v1")||"null")}catch(e){AF=null}
 function saveAf(){try{localStorage.setItem("cq-assf-v1",JSON.stringify(AF))}catch(e){}}
-function assList(){var c={},d={};Q.forEach(function(q){c[q.ass]=(c[q.ass]||0)+1;if(st[q.n]==="ok"||st[q.n]==="bad")d[q.ass]=(d[q.ass]||0)+1});
+function assList(){var c={},d={};Q.forEach(function(q){if(!inScope(q))return;c[q.ass]=(c[q.ass]||0)+1;if(st[q.n]==="ok"||st[q.n]==="bad")d[q.ass]=(d[q.ass]||0)+1});
   return Object.keys(c).sort(function(a,b){return (d[b]||0)-(d[a]||0)||c[b]-c[a]||a.localeCompare(b)}).map(function(a){return{a:a,n:c[a],f:d[a]||0}})}
 function afHas(a){return !AF||AF.indexOf(a)>=0}
-function afStats(all){var ok=0,bad=0,n=0;Q.forEach(function(q){if(!all&&!afHas(q.ass))return;n++;if(st[q.n]==="ok")ok++;else if(st[q.n]==="bad")bad++});return{ok:ok,bad:bad,pend:n-ok-bad,n:n}}
+function afStats(all){var ok=0,bad=0,n=0;Q.forEach(function(q){if(!inScope(q))return;if(!all&&!afHas(q.ass))return;n++;if(st[q.n]==="ok")ok++;else if(st[q.n]==="bad")bad++});return{ok:ok,bad:bad,pend:n-ok-bad,n:n}}
 function arcP(R,r,a0,a1){var c=110,f=function(rad,a){return (c+rad*Math.sin(a)).toFixed(2)+" "+(c-rad*Math.cos(a)).toFixed(2)},L=(a1-a0)>Math.PI?1:0;
   return "M"+f(R,a0)+" A"+R+" "+R+" 0 "+L+" 1 "+f(R,a1)+" L"+f(r,a1)+" A"+r+" "+r+" 0 "+L+" 0 "+f(r,a0)+" Z"}
 function donutHTML(all){
@@ -513,7 +570,7 @@ function donutHTML(all){
   return '<svg class="donut" viewBox="0 0 220 220" role="img" aria-label="Acertos '+s.ok+', erros '+s.bad+', pendentes '+s.pend+'">'+svg+lab
    +'<text x="110" y="106" class="dc1">'+(pa===null?'—':pa+'%')+'</text><text x="110" y="126" class="dc2">de acerto</text></svg>'
    +'<div class="dleg">'+seg.map(function(g){return '<span><i style="background:'+g[2]+'"></i>'+g[0]+': <b>'+g[1]+'</b>'+(s.n?' ('+Math.round(100*g[1]/s.n)+'%)':'')+'</span>'}).join("")+'</div>'
-   +'<p class="note" style="text-align:center">'+s.n+' questões e itens '+(all?'no banco':'nos assuntos selecionados')+'</p>'}
+   +'<p class="note" style="text-align:center">'+s.n+' questões e itens '+(all?(PF.incG?'no banco':'de elétrica'):'nos assuntos selecionados')+'</p>'}
 function assFilterHTML(){
   var L=assList(),sel=AF?AF.length:L.length;
   return '<div class="afh"><label>Filtrar por assunto</label><span class="note">'+(!AF?'Todos os '+L.length+' assuntos':sel+' de '+L.length+' assuntos')+' · feitas/total</span></div><div class="ddl fix" id="afList">'
@@ -523,7 +580,7 @@ function afRefresh(){var b=$("donutBox");if(b)b.innerHTML=donutHTML();var l=$("a
 function progHTML(){
   var by={};
   Q.forEach(function(q){var o=by[q.ass]||(by[q.ass]={ok:0,bad:0,n:0});o.n++;if(st[q.n]==="ok")o.ok++;if(st[q.n]==="bad")o.bad++});
-  var h='<div class="cc"><h3>Desempenho por assunto</h3><div class="pg"><div id="donutBox">'+donutHTML()+'</div><div>'+assFilterHTML()+'</div></div></div>';
+  var h=mapaHTML()+'<div class="cc"><h3>Desempenho por assunto</h3><div class="pg"><div id="donutBox">'+donutHTML()+'</div><div>'+assFilterHTML()+'</div></div></div>';
   h+='<div class="cc"><h3>Meus concursos-alvo</h3><p class="note">Marque os concursos que você quer fazer. Eles entram no planejamento de estudo abaixo.</p>'+sorted().filter(function(x){return stat(x).t!=="Encerrado"}).map(function(x){var s=stat(x);return '<div class="r" style="display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)"><span>'+x.nome+'<span class="st '+s.k+'">'+s.t+'</span></span>'+alvoBtn(x)+'</div>'}).join("")+'</div>';
   return h}
 var EA={"ifpa": {"b": "Edital nº 5/2026 (Anexo III)", "a": ["Língua Portuguesa", "Informática", "Ética", "Administração", "Direito administrativo", "Licitações e contratos", "Instalações elétricas", "Aterramento e SPDA", "Luminotécnica", "Segurança (NR 10)", "Telecomunicações", "Distribuição de energia", "Subestações", "Proteção", "Equipamentos de manobra", "Fator de potência", "Matemática", "Probabilidade e estatística", "Eletrônica de potência", "Eletromagnetismo", "Circuitos elétricos", "Circuitos trifásicos", "Transformadores", "Máquinas de indução", "Máquinas síncronas", "Máquinas de corrente contínua", "Conversão eletromecânica", "Circuitos magnéticos", "Manutenção", "Medidas elétricas", "Tarifação e energia", "Orçamento de obras"]}, "cem": {"b": "Programa de Engenharia Elétrica do CP-CEM", "a": ["Língua Portuguesa", "Língua Inglesa", "Eletromagnetismo", "Circuitos elétricos", "Circuitos trifásicos", "Fator de potência", "Transformadores", "Máquinas de indução", "Máquinas síncronas", "Máquinas de corrente contínua", "Conversão eletromecânica", "Circuitos magnéticos", "Eletrônica de potência", "Controle", "Sistemas de potência", "Proteção", "Subestações", "Distribuição de energia", "Equipamentos de manobra", "Instalações elétricas", "Medidas elétricas", "Qualidade de energia", "Fontes renováveis"]}, "cem27": {"b": "Programa do CP-CEM mais recente", "a": ["Língua Portuguesa", "Língua Inglesa", "Eletromagnetismo", "Circuitos elétricos", "Circuitos trifásicos", "Fator de potência", "Transformadores", "Máquinas de indução", "Máquinas síncronas", "Máquinas de corrente contínua", "Conversão eletromecânica", "Circuitos magnéticos", "Eletrônica de potência", "Controle", "Sistemas de potência", "Proteção", "Subestações", "Distribuição de energia", "Equipamentos de manobra", "Instalações elétricas", "Medidas elétricas", "Qualidade de energia", "Fontes renováveis"]}, "transp": {"b": "Edital nº 4/2026, ênfase 23 (Engenharia Elétrica)", "a": ["Língua Portuguesa", "Língua Inglesa", "Matemática", "Circuitos elétricos", "Circuitos trifásicos", "Fator de potência", "Sistemas de potência", "Proteção", "Subestações", "Distribuição de energia", "Equipamentos de manobra", "Instalações elétricas", "Aterramento e SPDA", "Transformadores", "Máquinas de indução", "Máquinas síncronas", "Máquinas de corrente contínua", "Conversão eletromecânica", "Circuitos magnéticos", "Controle", "Licitações e contratos"]}, "petro": {"b": "Último edital (Eng. de Equipamentos – Elétrica)", "a": ["Língua Portuguesa", "Língua Inglesa", "Eletromagnetismo", "Circuitos elétricos", "Circuitos trifásicos", "Fator de potência", "Transformadores", "Máquinas de indução", "Máquinas síncronas", "Máquinas de corrente contínua", "Conversão eletromecânica", "Circuitos magnéticos", "Eletrônica de potência", "Sistemas de potência", "Proteção", "Subestações", "Distribuição de energia", "Equipamentos de manobra", "Aterramento e SPDA", "Medidas elétricas", "Instalações elétricas", "Controle"]}, "ime": {"b": "Programa do IME CFrm (Engenharia Elétrica)", "a": ["Língua Portuguesa", "Língua Inglesa", "Circuitos elétricos", "Circuitos trifásicos", "Fator de potência", "Transformadores", "Máquinas de indução", "Máquinas síncronas", "Máquinas de corrente contínua", "Conversão eletromecânica", "Circuitos magnéticos", "Materiais elétricos", "Eletrônica de potência", "Sistemas de potência", "Qualidade de energia", "Instalações elétricas", "Controle", "Medidas elétricas"]}, "tjpr": {"b": "Conteúdo típico (edital ainda não publicado)", "a": ["Língua Portuguesa", "Informática", "Direito administrativo", "Licitações e contratos", "Instalações elétricas", "Aterramento e SPDA", "Luminotécnica", "Segurança (NR 10)", "Subestações", "Distribuição de energia", "Proteção", "Fator de potência", "Tarifação e energia", "Eficiência energética", "Orçamento de obras", "Gestão de projetos", "Manutenção", "Desenho técnico", "Edificações", "Transformadores", "Máquinas de indução", "Circuitos elétricos", "Circuitos trifásicos", "Climatização"]}, "camp": {"b": "Conteúdo típico (edital ainda não publicado)", "a": ["Língua Portuguesa", "Informática", "Direito administrativo", "Licitações e contratos", "Instalações elétricas", "Aterramento e SPDA", "Luminotécnica", "Segurança (NR 10)", "Subestações", "Distribuição de energia", "Proteção", "Fator de potência", "Tarifação e energia", "Eficiência energética", "Orçamento de obras", "Gestão de projetos", "Manutenção", "Desenho técnico", "Edificações", "Transformadores", "Máquinas de indução", "Circuitos elétricos", "Circuitos trifásicos"]}, "sop": {"b": "Conteúdo típico (edital ainda não publicado)", "a": ["Língua Portuguesa", "Informática", "Direito administrativo", "Licitações e contratos", "Instalações elétricas", "Aterramento e SPDA", "Luminotécnica", "Segurança (NR 10)", "Subestações", "Distribuição de energia", "Proteção", "Fator de potência", "Tarifação e energia", "Eficiência energética", "Orçamento de obras", "Gestão de projetos", "Manutenção", "Desenho técnico", "Edificações", "Transformadores", "Máquinas de indução", "Circuitos elétricos", "Circuitos trifásicos"]}, "casc": {"b": "Conteúdo típico (edital ainda não publicado)", "a": ["Língua Portuguesa", "Informática", "Direito administrativo", "Licitações e contratos", "Instalações elétricas", "Aterramento e SPDA", "Luminotécnica", "Segurança (NR 10)", "Subestações", "Distribuição de energia", "Proteção", "Fator de potência", "Tarifação e energia", "Eficiência energética", "Orçamento de obras", "Gestão de projetos", "Manutenção", "Desenho técnico", "Edificações", "Transformadores", "Máquinas de indução", "Circuitos elétricos", "Circuitos trifásicos"]}, "inhapim": {"b": "Conteúdo típico (confirme no edital)", "a": ["Língua Portuguesa", "Informática", "Direito administrativo", "Licitações e contratos", "Instalações elétricas", "Aterramento e SPDA", "Luminotécnica", "Segurança (NR 10)", "Subestações", "Distribuição de energia", "Proteção", "Fator de potência", "Tarifação e energia", "Eficiência energética", "Orçamento de obras", "Gestão de projetos", "Manutenção", "Desenho técnico", "Edificações", "Transformadores", "Máquinas de indução", "Circuitos elétricos", "Circuitos trifásicos"]}, "pee": {"b": "Etapas do processo seletivo (testes de inglês e lógica e prova técnica; como a Embraer não divulga o conteúdo da prova técnica, foram considerados os fundamentos de engenharia elétrica)", "a": ["Língua Inglesa", "Raciocínio lógico", "Matemática", "Probabilidade e estatística", "Circuitos elétricos", "Circuitos trifásicos", "Eletromagnetismo", "Circuitos magnéticos", "Controle", "Eletrônica de potência", "Transformadores", "Máquinas de indução", "Máquinas síncronas", "Máquinas de corrente contínua", "Medidas elétricas", "Materiais elétricos"]}};
@@ -565,7 +622,7 @@ function planHTML(){
   return h}
 function newClick(t){
   t=(t.closest&&t.closest("[data-day],[data-cm],[data-tab],[data-alvo],[data-flt]"))||t;
-  if(t.dataset.flt!==undefined){$("fProva").value="";$("fBusca").value="";$("fStat").value=t.dataset.flt;$("fAss").value=t.dataset.ass||"";PG=0;render();location.hash="#questoes";return true}
+  if(t.dataset.flt!==undefined){var fa=t.dataset.ass||"";if(fa){BK=ELS[fa]?"el":"ger";saveBk()}AR=null;qHome();$("fProva").value="";$("fBusca").value="";$("fStat").value=t.dataset.flt;$("fAss").value=fa;PG=0;render();GOLIST=true;if(location.hash==="#questoes")route();else location.hash="#questoes";return true}
   if(t.dataset.cm){cm=new Date(cm.getFullYear(),cm.getMonth()+ +t.dataset.cm,1);homeCal();return true}
   if(t.dataset.day){selDay=selDay===t.dataset.day?"":t.dataset.day;homeCal();return true}
   if(t.dataset.tab){tab=t.dataset.tab;tabRender();return true}
@@ -579,18 +636,21 @@ function savePf(){try{localStorage.setItem("cq-perfil-v1",JSON.stringify(PF))}ca
 function saveLg(){try{localStorage.setItem("cq-log-v1",JSON.stringify(LG))}catch(e){}}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function userRender(){
-  var c=counts(),r=c.ok+c.bad,pend=Q.length-r,pa=r?Math.round(100*c.ok/r):0,nome=PF.nome||"";
+  var c=counts(),r=c.ok+c.bad,pend=c.n-r,pa=r?Math.round(100*c.ok/r):0,nome=PF.nome||"";
+  var rv=Object.keys(REV).filter(function(k){var q=qByN(k);return q&&inScope(q)}),rvT=rv.filter(function(k){return REV[k].d<=key(addDays(TODAY,1))}).length,sk=streak();
   var wk=0,lim=new Date(TODAY);lim.setDate(lim.getDate()-6);
   Object.keys(LG).forEach(function(k){if(pd(LG[k])>=lim)wk++});
-  var by={};Q.forEach(function(q){if(st[q.n]==="bad")by[q.ass]=(by[q.ass]||0)+1});
+  var by={};Q.forEach(function(q){if(inScope(q)&&st[q.n]==="bad")by[q.ass]=(by[q.ass]||0)+1});
   var fr=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
   var al=C.filter(function(x){return AL[x.id]}),evs=[];
   al.forEach(function(x){x.ev.forEach(function(e){var d=pd(e.f||e.d);if(d>=TODAY)evs.push({c:x,e:e,d:d})});
     if(!x.ev.length&&x.est)evs.push({c:x,e:{t:"prova",d:x.est,l:"estimada"},d:pd(x.est)})});
   evs.sort(function(a,b){return a.d-b.d});
   var h='<div class="uh"><div class="av">'+esc((nome||"E").charAt(0).toUpperCase())+'</div><div><h1 style="margin:0">Olá, '+esc(nome||"estudante")+'</h1><label for="uName" style="margin-top:6px">Seu nome</label><input id="uName" value="'+esc(nome)+'" maxlength="40" placeholder="Como quer ser chamado"></div></div>';
-  h+='<div class="kpis"><div class="kpi"><b>'+r+'/'+Q.length+'</b><span>Questões resolvidas</span></div><div class="kpi"><b>'+(r?pa+"%":"—")+'</b><span>Taxa de acerto</span></div><div class="kpi"><b>'+c.bad+'</b><span>Para revisar</span></div><div class="kpi"><b>'+al.length+'</b><span>Concursos-alvo</span></div></div>';
-  var act=c.bad?'<button class="main" data-flt="bad" data-ass="">Revisar '+c.bad+' questão(ões) que errei</button>':pend?'<button class="main" data-flt="none" data-ass="">Resolver as '+pend+' pendentes</button>':'<span class="note">Você resolveu tudo. Aguarde novas provas no banco.</span>';
+  var lb=PF.incG?'':' de elétrica';
+  h+='<p class="sub" style="margin-top:-6px">'+(PF.incG?'O progresso principal está somando elétrica e conhecimentos gerais.':'O progresso principal conta só as questões de elétrica. Conhecimentos gerais ficam à parte, mais abaixo.')+'</p>';
+  h+='<div class="kpis"><div class="kpi"><b>'+r+' de '+c.n.toLocaleString("pt-BR")+'</b><span>Questões'+lb+' resolvidas</span></div><div class="kpi"><b>'+(r?pa+"%":"—")+'</b><span>Acerto'+lb+'</span></div><div class="kpi"><b>'+rv.length+'</b><span>No caderno de erros</span><small>'+rvT+' para hoje ou amanhã</small></div><div class="kpi"><b>'+sk+(sk===1?' dia':' dias')+'</b><span>Sequência de estudo</span></div></div>';
+  var act=rv.length?'<a class="btn" href="#questoes">Fazer a sessão de hoje</a>':c.bad?'<button class="main" data-flt="bad" data-ass="">Revisar '+c.bad+' questão(ões) que errei</button>':pend?'<button class="main" data-flt="none" data-ass="">Resolver as '+pend+' pendentes</button>':'<span class="note">Você resolveu tudo. Aguarde novas provas no banco.</span>';
   h+='<div class="two"><div class="cc"><h3>Meta semanal</h3><div class="row"><div class="top"><span>Últimos 7 dias</span><span>'+wk+' de '+PF.meta+'</span></div><div class="track"><div class="fill" style="width:'+Math.min(100,Math.round(100*wk/PF.meta))+'%"></div></div></div><label for="uMeta">Meta de questões por semana</label><input id="uMeta" type="number" min="1" max="100" value="'+PF.meta+'" style="max-width:120px"><div class="acts" style="margin-top:12px">'+act+'</div></div>';
   var pr=evs.filter(function(x){return x.e.t==="prova"})[0],pl="";
   if(pr){var days=Math.round((pr.d-TODAY)/864e5),w=Math.max(1,Math.ceil(days/7));
@@ -602,11 +662,179 @@ function userRender(){
   h+='<div class="cc"><h3>Plano de estudo</h3>'+pl+'<div class="acts"><a href="#planejamento">Ver planejamento completo, abaixo</a></div></div></div>';
   h+='<div class="two"><div class="cc"><h3>Próximos eventos dos meus concursos</h3>'+(evs.length?evs.slice(0,6).map(function(x){var dd=Math.round((x.d-TODAY)/864e5);return '<div class="r evr"><b>'+(dd?"em "+dd+" d":"hoje")+'</b><span>'+x.c.nome+' · '+TY[x.e.t]+(x.e.f?" até "+fd(x.e.f):" "+fd(x.e.d))+(x.e.l&&x.e.l!=="estimada"?" · "+x.e.l:"")+(x.e.l==="estimada"?" (estimada)":"")+'</span></div>'}).join(""):'<p class="note">Nenhum evento futuro. Marque concursos-alvo para acompanhá-los aqui.</p>')+'<div class="acts"><a href="#concursos">Escolher concursos</a></div></div>';
   h+='<div class="cc"><h3>Pontos a reforçar</h3>'+(fr.length?fr.map(function(a){return '<div class="r evr" style="align-items:center;justify-content:space-between"><span>'+a+' · '+by[a]+' erro(s)</span><button data-flt="bad" data-ass="'+esc(a)+'">Revisar</button></div>'}).join(""):'<p class="note">Sem erros marcados. Marque "Errei" nas questões para ver os assuntos a reforçar.</p>')+'</div></div>';
-  h+='<h2 class="s" id="sec-prog">Progresso</h2><p class="sub">Seu desempenho no banco de questões e os concursos que você escolheu como alvo.</p>'+progHTML();
+  h+='<h2 class="s" id="sec-prog">Progresso</h2><p class="sub">Seu desempenho'+(PF.incG?' no banco de questões':' em elétrica')+' e os concursos que você escolheu como alvo.</p>'+progHTML();
   h+='<h2 class="s" id="sec-plan">Planejamento de estudo</h2><p class="sub">Quais assuntos estudar e em que ritmo, de acordo com os editais dos seus concursos-alvo.</p>'+planHTML();
   $("userBody").innerHTML=h}
 
-document.addEventListener("change",function(e){var i=e.target.id;
+/* ===== Bancos, áreas, sessão e caderno de erros ===== */
+var AREAS={el:[
+ ["Circuitos",["Circuitos elétricos","Circuitos trifásicos","Circuitos magnéticos","Fator de potência"]],
+ ["Máquinas",["Transformadores","Máquinas de indução","Máquinas síncronas","Máquinas de corrente contínua","Conversão eletromecânica","Comandos elétricos"]],
+ ["Sistemas de potência",["Sistemas de potência","Proteção","Subestações","Distribuição de energia","Fluxo de potência","Equipamentos de manobra"]],
+ ["Instalações e segurança",["Instalações elétricas","Aterramento e SPDA","Segurança (NR 10)","Luminotécnica","Manutenção"]],
+ ["Eletrônica e controle",["Controle","Eletrônica de potência","Eletrônica analógica","Sistemas digitais","Automação e CLP","Automação","Telecomunicações"]],
+ ["Energia e medidas",["Tarifação e energia","Fontes renováveis","Qualidade de energia","Eficiência energética","Medidas elétricas","Legislação do setor elétrico"]],
+ ["Fundamentos e cálculo",["Engenharia elétrica","Eletromagnetismo","Sinais e sistemas","Processamento de sinais","Materiais elétricos"]]],
+ger:[
+ ["Português",["Língua Portuguesa","Redação"]],
+ ["Inglês",["Língua Inglesa"]],
+ ["Matemática e lógica",["Matemática","Raciocínio lógico","Matemática financeira","Probabilidade e estatística","Física"]],
+ ["Informática e redes",["Informática","Redes de computadores","Telefonia IP / VoIP","Gerência de redes","Redes sem fio","Comportamentos digitais"]],
+ ["Direito, gestão e atualidades",["Direito administrativo","Administração","Gestão de projetos","Ética","Ética e compliance","Licitações e contratos","Contratos","Orçamento público","Gestão de riscos","Legislação profissional","Atualidades"]],
+ ["Outras engenharias",[]]]};
+var ELS={};AREAS.el.forEach(function(a){a[1].forEach(function(s){ELS[s]=1})});
+function bank(q){return ELS[q.ass]?"el":"ger"}
+(function(){var seen={};AREAS.ger.forEach(function(a){a[1].forEach(function(s){seen[s]=1})});
+  Q.forEach(function(q){if(!ELS[q.ass]&&!seen[q.ass]){seen[q.ass]=1;AREAS.ger[AREAS.ger.length-1][1].push(q.ass)}})})();
+var BNAME={el:"Elétrica",ger:"Conhecimentos gerais"};
+var BK="el";try{BK=localStorage.getItem("cq-bank-v1")==="ger"?"ger":"el"}catch(e){}
+function saveBk(){try{localStorage.setItem("cq-bank-v1",BK)}catch(e){}}
+var AR=null,GOLIST=false;
+function inScope(q){return PF.incG||bank(q)==="el"}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+/* caderno de erros (revisão espaçada: amanhã, 3 e 7 dias) */
+var REV=null;try{REV=JSON.parse(localStorage.getItem("cq-rev-v1")||"null")}catch(e){REV=null}
+if(!REV){REV={};Object.keys(st).forEach(function(k){if(st[k]==="bad")REV[k]={b:0,d:key(TODAY)}})}
+function saveRev(){try{localStorage.setItem("cq-rev-v1",JSON.stringify(REV))}catch(e){}}
+var IV=[1,3,7];
+/* atividade por dia */
+var ACT=null;try{ACT=JSON.parse(localStorage.getItem("cq-act-v1")||"null")}catch(e){ACT=null}
+if(!ACT){ACT={};Object.keys(LG).forEach(function(k){ACT[LG[k]]=(ACT[LG[k]]||0)+1})}
+function saveAct(){try{localStorage.setItem("cq-act-v1",JSON.stringify(ACT))}catch(e){}}
+saveRev();saveAct();
+function streak(){var d=new Date(TODAY),n=0;if(!ACT[key(d)])d=addDays(d,-1);while(ACT[key(d)]){n++;d=addDays(d,-1)}return n}
+function qByN(k){k=+k;for(var i=0;i<Q.length;i++)if(Q[i].n===k)return Q[i];return null}
+function record(q,i,conf){
+  SEL[q.n]=i;saveSel();
+  if(q.anulada)return null;
+  var ok=i===q.gab,k=String(q.n),tk=key(TODAY);
+  st[q.n]=ok?"ok":"bad";LG[q.n]=tk;ACT[tk]=(ACT[tk]||0)+1;
+  if(!ok)REV[k]={b:0,d:key(addDays(TODAY,1))};
+  else if(REV[k]){var b=REV[k].b+1;if(b>=IV.length)delete REV[k];else REV[k]={b:b,d:key(addDays(TODAY,IV[b]))}}
+  else if(conf==="Chutei")REV[k]={b:0,d:key(addDays(TODAY,1))};
+  save();saveLg();saveAct();saveRev();return ok}
+function revWhen(k){var r=REV[k];if(!r)return "";var dd=Math.round((pd(r.d)-TODAY)/864e5);return dd<=0?"para hoje":dd===1?"volta amanhã":"volta em "+dd+" dias"}
+function objective(q){return q.alt&&q.alt.length&&!q.anulada&&q.gab!==undefined&&q.gab!==null}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function weakest(b){var m={};Q.forEach(function(q){if(bank(q)!==b||!objective(q))return;var o=m[q.ass]||(m[q.ass]={a:q.ass,ok:0,bad:0,p:0});if(st[q.n]==="ok")o.ok++;else if(st[q.n]==="bad")o.bad++;else o.p++});
+  var L=Object.keys(m).map(function(k){var o=m[k];o.r=o.ok+o.bad?o.ok/(o.ok+o.bad):1;return o}).filter(function(o){return o.ok+o.bad>=3&&o.p>0&&o.r<0.8});
+  L.sort(function(x,y){return x.r-y.r});return L[0]||null}
+function plan(N,b){
+  var pool=Q.filter(function(q){return bank(q)===b&&objective(q)}),used={},out=[],tk=key(TODAY);
+  var due=pool.filter(function(q){var r=REV[q.n];return r&&r.d<=tk}).sort(function(x,y){return REV[x.n].d<REV[y.n].d?-1:1});
+  var nr=Math.min(due.length,Math.ceil(N/2));due.slice(0,nr).forEach(function(q){out.push(q.n);used[q.n]=1});
+  var w=weakest(b),nw=0;
+  if(w){var wp=shuffle(pool.filter(function(q){return q.ass===w.a&&!st[q.n]&&!used[q.n]}));nw=Math.min(wp.length,Math.ceil(N*0.3),N-out.length);wp.slice(0,nw).forEach(function(q){out.push(q.n);used[q.n]=1})}
+  var fresh=shuffle(pool.filter(function(q){return !st[q.n]&&!used[q.n]})),nn=0;
+  while(out.length<N&&fresh.length){out.push(fresh.pop().n);nn++}
+  var old=shuffle(pool.filter(function(q){return !used[q.n]&&out.indexOf(q.n)<0}));
+  while(out.length<N&&old.length){out.push(old.pop().n);nn++}
+  return {qs:out,nr:nr,nw:nw,w:w?w.a:"",nn:nn}}
+var SN=10;try{SN=+localStorage.getItem("cq-sn-v1")||10}catch(e){}
+var PREV=null;
+function bankStats(b){var n=0,ok=0,bad=0;Q.forEach(function(q){if(bank(q)!==b)return;n++;if(st[q.n]==="ok")ok++;else if(st[q.n]==="bad")bad++});return{n:n,ok:ok,bad:bad,r:ok+bad,pa:ok+bad?Math.round(100*ok/(ok+bad)):null}}
+function areaStats(b,i){var S=AREAS[b][i][1],o={n:0,ok:0,bad:0};Q.forEach(function(q){if(bank(q)!==b||S.indexOf(q.ass)<0)return;o.n++;if(st[q.n]==="ok")o.ok++;else if(st[q.n]==="bad")o.bad++});o.r=o.ok+o.bad;o.pa=o.r?Math.round(100*o.ok/o.r):null;return o}
+function lvl(pa,r){return !r?"":pa>=80?"ok":pa>=60?"w":"bad"}
+function qHome(){
+  var h="";["el","ger"].forEach(function(b){var s=bankStats(b),p=s.n?Math.round(100*s.r/s.n):0;
+    h+='<button class="bk'+(b===BK?' on':'')+'" data-bk="'+b+'" aria-pressed="'+(b===BK)+'"><span class="bkt"><b>'+BNAME[b]+'</b><span class="pill'+(b==="el"?' a':'')+'">'+(b==="el"?'Foco principal':'Banco separado')+'</span></span>'
+    +'<span class="bks">'+s.n.toLocaleString("pt-BR")+' questões · '+(b==="el"?(PF.incG?'conta no progresso':'conta no seu progresso'):(PF.incG?'incluído no progresso':'não entra no progresso principal'))+'</span>'
+    +'<span class="track"><span class="fill" style="width:'+p+'%"></span></span><span class="bks"><span>'+s.r+' vistas</span><span>'+(s.pa===null?'sem respostas ainda':s.pa+'% de acerto')+'</span></span></button>'});
+  $("banks").innerHTML=h;
+  PREV=plan(SN,BK);var P=PREV,parts=[];
+  if(P.nr)parts.push(P.nr+(P.nr>1?' que você errou e voltam para revisão':' que você errou e volta para revisão'));
+  if(P.nw)parts.push(P.nw+' de '+P.w+' (seu ponto fraco)');
+  if(P.nn)parts.push(P.nn+(P.nn>1?' novas':' nova'));
+  var sh='<div class="sl">Sessão de hoje · '+BNAME[BK]+'</div><div class="sn">'+P.qs.length+' questões · cerca de '+Math.max(5,P.qs.length*2)+' min</div><p>'+(parts.join(' · ')||'Nenhuma questão objetiva disponível neste banco.')+'</p><div class="pills">'
+    +[5,10,20].map(function(n){return '<button data-sn="'+n+'" aria-pressed="'+(n===SN)+'">'+n+' questões</button>'}).join("")+'</div>';
+  $("sessBox").innerHTML='<div>'+sh+'</div><button class="go" data-sgo="1"'+(P.qs.length?'':' disabled')+'>Começar sessão →</button>';
+  $("areasT").textContent="Ou escolha uma área de "+(BK==="el"?"elétrica":"conhecimentos gerais");
+  $("areas").innerHTML=AREAS[BK].map(function(a,i){var o=areaStats(BK,i);if(!o.n)return "";var p=Math.round(100*o.r/o.n),l=lvl(o.pa,o.r);
+    var stt=!o.r?'Ainda não começou':l==="ok"?'Dominando · '+o.pa+'% de acerto':l==="w"?'Em andamento · '+o.pa+'% de acerto':'Ponto fraco · '+o.pa+'% de acerto';
+    var subs=a[1].filter(function(s){return Q.some(function(q){return q.ass===s})});
+    return '<button class="ar'+(AR===i?' on':'')+'" data-ar="'+i+'"><span class="art"><b>'+a[0]+'</b><span>'+o.n+'</span></span><span class="ars">'+subs.join(", ")+'</span><span class="track"><span class="fill '+l+'" style="width:'+p+'%"></span></span><span class="arst '+l+'">'+stt+'</span></button>'}).join("");
+  var fa=$("fAss"),cur=fa.value;fa.innerHTML='<option value="">Todos os assuntos de '+BNAME[BK].toLowerCase()+'</option>';
+  Q.map(function(q){return q.ass}).filter(function(a,i,r){return r.indexOf(a)===i&&(ELS[a]?"el":"ger")===BK}).sort(function(x,y){return x.localeCompare(y)}).forEach(function(a){var o=document.createElement("option");o.value=o.textContent=a;fa.appendChild(o)});
+  fa.value=cur&&(ELS[cur]?"el":"ger")===BK?cur:"";
+  var fp=$("fProva"),cp=fp.value;fp.innerHTML='<option value="">Todas as provas</option>';
+  Q.filter(function(q){return bank(q)===BK}).map(function(q){return q.prova}).filter(function(a,i,r){return r.indexOf(a)===i}).forEach(function(a){var o=document.createElement("option");o.value=o.textContent=a;fp.appendChild(o)});
+  fp.value=[].some.call(fp.options,function(o){return o.value===cp})?cp:"";
+  $("lstSum").textContent=AR!==null?'Lista: área '+AREAS[BK][AR][0]+' · filtros':'Ver lista completa e filtros ('+bankStats(BK).n.toLocaleString("pt-BR")+' questões de '+BNAME[BK].toLowerCase()+')';
+}
+/* ---- sessão ---- */
+var SES=null;
+function startSession(){if(!PREV||!PREV.qs.length)PREV=plan(SN,BK);SES={qs:PREV.qs.slice(),i:0,a:{},conf:null,b:BK,t0:Date.now(),done:false};location.hash="#sessao"}
+function qBody(q){
+  return (q.tx&&TX[q.tx]?'<details class="tx"><summary>'+TX[q.tx].t+'</summary><div class="txb">'+TX[q.tx].h+'</div></details>':'')
+  +(q.ft===2?(q.fg||[]).map(fig).join(""):"")+(q.intro?'<p>'+q.intro+'</p>':'')+(q.ft===1?(q.fg||[]).map(fig).join(""):"")+(q.tab||"")
+  +(q.dados?'<div class="dados">'+q.dados.map(function(d){return "<div>"+d+"</div>"}).join("")+'</div>':"")
+  +(q.pos?(q.ce?'<div class="item">'+q.pos+'</div>':'<p>'+q.pos+'</p>'):"")+(q.ft?"":(q.fg||[]).map(fig).join(""))+(q.fg2||[]).map(fig).join("")
+  +(q.it&&q.it.length?'<ol>'+L(q.it)+'</ol>':'')}
+function segs(){return '<div class="segs" aria-hidden="true">'+SES.qs.map(function(n,k){var a=SES.a[n];return '<i class="'+(a?(a.ok?"ok":"bad"):k===SES.i?"cur":"")+'"></i>'}).join("")+'</div>'}
+function sesRender(){
+  var B=$("sessBody");if(!SES){B.innerHTML='<div class="cc"><p>Nenhuma sessão em andamento.</p><a class="btn" href="#questoes">Ir para as questões</a></div>';return}
+  if(SES.done)return sesEnd();
+  var n=SES.qs[SES.i],q=qByN(n),a=SES.a[n],s=streak();
+  var h='<div class="sx"><a href="#questoes" class="sxx" aria-label="Sair da sessão">✕</a>'+segs()+'<span class="sxc">Questão '+(SES.i+1)+' de '+SES.qs.length+'</span><span class="sxs" title="Dias seguidos estudando">🔥 '+s+(s===1?' dia':' dias')+'</span></div>';
+  h+='<article class="q sq1"><div class="meta"><span class="chip t">'+q.ass+'</span><span class="chip">'+q.prova+' · questão '+q.num+'</span>'+(REV[q.n]&&!a?'<span class="chip sg">Revisão do caderno de erros</span>':'')+(q.sg?'<span class="chip sg">Sem gabarito oficial</span>':'')+'</div>'+qBody(q);
+  h+='<div class="alts'+(q.ce?' ce':'')+'">'+q.alt.map(function(t,i){var c="";if(a){if(i===q.gab)c=" cor";else if(i===a.ch)c=" err"}
+    return '<button class="alt'+c+'" data-sa="'+i+'"'+(a?' disabled':'')+'>'+(q.ce?'':'<b>'+LT[i]+')</b>')+'<span>'+t+'</span></button>'}).join("")+'</div>';
+  if(!a){h+='<div class="conf"><span class="note">Antes de responder, quão confiante você está? Isso decide quando a questão volta para revisão.</span><div class="pills">'
+    +["Chutei","Fiquei em dúvida","Tenho certeza"].map(function(c){return '<button data-conf="'+c+'" aria-pressed="'+(SES.conf===c)+'">'+c+'</button>'}).join("")+'</div></div>'}
+  else{var w=revWhen(String(q.n)),nx=a.ok?(w?'Acertou no chute: '+w+' para confirmar.':(REV[q.n]?'':'Saiu do caderno de erros ou não precisa de revisão.')):'Entrou no caderno de erros: volta amanhã, depois em 3 e em 7 dias.';
+    if(a.ok&&w&&a.conf!=="Chutei")nx='Revisão em dia: '+w+'.';
+    h+='<div class="sfb '+(a.ok?'ok':'bad')+'"><b>'+(a.ok?'Acertou!':'Não foi dessa vez')+'</b> Resposta: '+(q.ce?q.alt[q.gab]:'letra '+LT[q.gab])+(q.sg?' (resolução própria, sem gabarito oficial)':'')
+      +(q.rs&&q.rs.length?'<div class="sres">'+q.rs.map(function(x){return '<p>'+x+'</p>'}).join("")+'</div>':'')+(q.aviso?'<div class="warn">'+q.aviso+'</div>':'')+(q.rf||[]).map(fig).join("")+(nx?'<p class="note">'+nx+'</p>':'')+'</div>'
+      +'<div class="snav"><span class="note">Atalhos: A–E responde · Enter avança</span><button class="go" data-snext="1">'+(SES.i+1<SES.qs.length?'Próxima questão':'Ver resultado')+'</button></div>'}
+  h+='</article>';B.innerHTML=h}
+function sesEnd(){
+  var ns=SES.qs.filter(function(n){return SES.a[n]}),ok=ns.filter(function(n){return SES.a[n].ok}).length,tot=ns.length,min=Math.max(1,Math.round((Date.now()-SES.t0)/60000)),s=streak();
+  var by={};ns.forEach(function(n){var q=qByN(n),o=by[q.ass]||(by[q.ass]={n:0,ok:0});o.n++;if(SES.a[n].ok)o.ok++});
+  var er=ns.filter(function(n){return !SES.a[n].ok});
+  var C2=2*Math.PI*50,fr=tot?ok/tot:0;
+  var h='<div class="send"><svg width="132" height="132" viewBox="0 0 120 120" role="img" aria-label="'+ok+' de '+tot+' acertos"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--ok)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(C2*fr).toFixed(1)+' '+C2.toFixed(1)+'" transform="rotate(-90 60 60)"/><text x="60" y="60" text-anchor="middle" fill="var(--ink)" font-size="28" font-weight="700">'+ok+'/'+tot+'</text><text x="60" y="80" text-anchor="middle" fill="var(--muted)" font-size="12">acertos</text></svg>'
+   +'<div><div class="sl">Sessão concluída</div><h1>'+(fr>=0.7?'Boa! ':'')+(s>1?s+' dias seguidos estudando':'Sessão registrada')+'</h1><p class="sub" style="margin:0">'+min+' min · '+tot+' questões de '+BNAME[SES.b].toLowerCase()+'</p></div></div>';
+  h+='<div class="two"><div class="cc"><h3>Como foi por assunto</h3>'+Object.keys(by).map(function(k){var o=by[k],p=Math.round(100*o.ok/o.n),l=p>=80?"ok":p>=50?"w":"bad";return '<div class="row"><div class="top"><span>'+k+'</span><span>'+o.ok+' de '+o.n+'</span></div><div class="track"><div class="fill '+l+'" style="width:'+Math.max(4,p)+'%"></div></div></div>'}).join("")+'</div>'
+   +'<div class="cc"><h3>Caderno de erros</h3>'+(er.length?'<p>As que você errou voltam sozinhas nas próximas sessões: amanhã, em 3 e em 7 dias. Acertando as três vezes, saem do caderno.</p>'+er.map(function(n){var q=qByN(n);return '<div class="er"><i></i><span>'+q.ass+' · '+q.prova.split(" · ")[0]+' Q'+q.num+'</span><small>'+revWhen(String(n))+'</small></div>'}).join(""):'<p>Nenhum erro nesta sessão.</p>')+'<p class="note">Total no caderno: '+Object.keys(REV).length+' questões.</p></div></div>';
+  h+='<div class="cc"><h3>Últimas 6 semanas</h3><p class="note" style="margin:0 0 10px">Cada quadrado é um dia; quanto mais forte, mais questões respondidas.</p>'+heat()+'</div>';
+  h+='<div class="snav end"><a class="btn alt" href="#questoes">Voltar às questões</a><button class="go" data-smore="5">Mais 5 questões</button></div>';
+  $("sessBody").innerHTML=h}
+function heat(){var h='<div class="hm">',d=addDays(TODAY,-41);for(var i=0;i<42;i++){var v=ACT[key(d)]||0,l=!v?0:v<5?1:v<15?2:3;h+='<i class="h'+l+'" title="'+fd(key(d))+': '+v+' questões"></i>';d=addDays(d,1)}return h+'</div>'}
+function sesClick(t){
+  t=(t.closest&&t.closest("[data-sa],[data-conf],[data-snext],[data-smore],[data-sgo],[data-sn],[data-bk],[data-ar],[data-arclr]"))||t;
+  var d=t.dataset||{};
+  if(d.bk){BK=d.bk;saveBk();AR=null;PG=0;qHome();render();return true}
+  if(d.sn){SN=+d.sn;try{localStorage.setItem("cq-sn-v1",SN)}catch(e){}qHome();return true}
+  if(d.sgo){startSession();return true}
+  if(d.ar!==undefined){var i=+d.ar;AR=AR===i?null:i;$("fAss").value="";PG=0;qHome();render();if(AR!==null){$("lstBox").open=true;$("lstBox").scrollIntoView({behavior:"smooth"})}return true}
+  if(d.arclr){AR=null;PG=0;qHome();render();return true}
+  if(!SES)return false;
+  if(d.conf){SES.conf=SES.conf===d.conf?null:d.conf;sesRender();return true}
+  if(d.sa!==undefined&&!t.disabled){answerSes(+d.sa);return true}
+  if(d.snext){nextSes();return true}
+  if(d.smore){PREV=plan(+d.smore,SES.b);BK=SES.b;SES={qs:PREV.qs.slice(),i:0,a:{},conf:null,b:BK,t0:Date.now(),done:false};sesRender();window.scrollTo(0,0);return true}
+  return false}
+function answerSes(i){var n=SES.qs[SES.i],q=qByN(n);if(SES.a[n]||i>=q.alt.length)return;var ok=record(q,i,SES.conf);SES.a[n]={ch:i,ok:!!ok,conf:SES.conf};sesRender()}
+function nextSes(){if(!SES.a[SES.qs[SES.i]])return;SES.conf=null;if(SES.i+1<SES.qs.length)SES.i++;else SES.done=true;sesRender();window.scrollTo(0,0)}
+document.addEventListener("keydown",function(e){
+  if(!$("v-sessao").classList.contains("on")||!SES||SES.done||e.ctrlKey||e.metaKey||e.altKey)return;
+  var tg=e.target.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT")return;
+  var k=e.key.toLowerCase(),q=qByN(SES.qs[SES.i]),a=SES.a[q.n];
+  if(!a){var i="abcde".indexOf(k);if(i<0&&/^[1-5]$/.test(k))i=+k-1;if(q.ce){if(k==="c")i=0;if(k==="e")i=1}
+    if(i>=0&&i<q.alt.length){e.preventDefault();answerSes(i)}}
+  else if(k==="enter"){e.preventDefault();nextSes()}});
+/* ---- Minha página: mapa de domínio e gerais ---- */
+function mapaHTML(){
+  var m={};Q.forEach(function(q){if(bank(q)!=="el")return;var o=m[q.ass]||(m[q.ass]={a:q.ass,n:0,ok:0,bad:0});o.n++;if(st[q.n]==="ok")o.ok++;else if(st[q.n]==="bad")o.bad++});
+  var L=[];AREAS.el.forEach(function(ar){ar[1].forEach(function(s){if(m[s])L.push(m[s])})});
+  var h='<div class="cc"><div class="afh"><h3>Mapa de domínio · elétrica</h3><span class="leg"><span><i class="lq"></i>não visto</span><span><i class="lq bad"></i>abaixo de 60%</span><span><i class="lq w"></i>60 a 79%</span><span><i class="lq ok"></i>80% ou mais</span></span></div><div class="mapa">'
+   +L.map(function(o){var r=o.ok+o.bad,pa=r?Math.round(100*o.ok/r):null,l=lvl(pa,r);return '<button class="mp" data-flt="'+(o.bad?"bad":"none")+'" data-ass="'+esc(o.a)+'" title="Fazer questões de '+esc(o.a)+'"><i class="lq '+l+'"></i><span><b>'+o.a+'</b><small>'+(r?pa+'% · '+r+' de '+o.n+' vistas':'0 de '+o.n+' vistas')+'</small></span></button>'}).join("")+'</div></div>';
+  var g=bankStats("ger"),by={};Q.forEach(function(q){if(bank(q)!=="ger")return;var ar=AREAS.ger.filter(function(a){return a[1].indexOf(q.ass)>=0})[0][0],o=by[ar]||(by[ar]={ok:0,r:0});if(st[q.n]==="ok"){o.ok++;o.r++}else if(st[q.n]==="bad")o.r++});
+  var det=Object.keys(by).filter(function(k){return by[k].r}).map(function(k){return k+' '+Math.round(100*by[k].ok/by[k].r)+'%'}).join(", ");
+  h+='<div class="cc gx"><div><b>Conhecimentos gerais · à parte</b><p>'+g.r+' de '+g.n.toLocaleString("pt-BR")+' vistas'+(g.pa!==null?' · '+g.pa+'% de acerto':'')+(det?'. '+det:'')+'. '+(PF.incG?'Está somado aos números acima.':'Não entra nos números acima.')+'</p></div><label class="ck"><input type="checkbox" id="uIncG"'+(PF.incG?' checked':'')+'> Incluir gerais no progresso principal</label></div>';
+  return h}
+
+document.addEventListener("change",function(e){var i=e.target.id;if(i==="uIncG"){PF.incG=e.target.checked;savePf();userRender();return}
   if(e.target.dataset&&e.target.dataset.af!==undefined){var a=e.target.dataset.af,L=assList().map(function(x){return x.a});if(!AF)AF=L.slice();
     if(e.target.checked){if(AF.indexOf(a)<0)AF.push(a)}else AF=AF.filter(function(x){return x!==a});if(AF.length===L.length)AF=null;saveAf();afRefresh();return}if(i==="uName"){PF.nome=e.target.value.trim().slice(0,40);savePf();userRender()}if(i==="uMeta"){PF.meta=Math.max(1,Math.min(100,parseInt(e.target.value,10)||5));savePf();userRender()}});
 document.addEventListener("click",onClick);
@@ -614,7 +842,7 @@ document.addEventListener("click",onClick);
 $("fBusca").addEventListener("input",function(){PG=0;render()});
 $("lista").addEventListener("click",function(e){var t=e.target.closest("[data-pg]");if(!t||t.disabled)return;PG=+t.dataset.pg;render();var y=$("stats").getBoundingClientRect().top+window.scrollY-80;window.scrollTo({top:y,behavior:"smooth"})});
 window.addEventListener("hashchange",route);
-render();route();
+qHome();render();route();
 </script>
 <script>
 (function(){var r=document.documentElement,b=document.getElementById('tt');
