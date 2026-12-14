@@ -24,6 +24,7 @@ nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:.95rem}
 nav a[aria-current]{color:var(--accent);font-weight:600}
 h1{font-size:1.7rem;margin:28px 0 4px}
 .sub{color:var(--muted);margin:0 0 20px}
+.filters>div{min-width:0}.filters select,.filters input{box-sizing:border-box;min-width:0;max-width:100%;text-overflow:ellipsis}details.lst *{box-sizing:border-box}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
 label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
 select,input[type=search]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
@@ -622,7 +623,7 @@ function planHTML(){
   return h}
 function newClick(t){
   t=(t.closest&&t.closest("[data-day],[data-cm],[data-tab],[data-alvo],[data-flt]"))||t;
-  if(t.dataset.flt!==undefined){var fa=t.dataset.ass||"";if(fa){BK=ELS[fa]?"el":"ger";saveBk()}AR=null;qHome();$("fProva").value="";$("fBusca").value="";$("fStat").value=t.dataset.flt;$("fAss").value=fa;PG=0;render();GOLIST=true;if(location.hash==="#questoes")route();else location.hash="#questoes";return true}
+  if(t.dataset.flt!==undefined){var fa=t.dataset.ass||"";if(fa){BK=ELS[fa]?"el":"ger";saveBk()}AR=null;qHome();$("fProva").value="";$("fBusca").value="";$("fStat").value=t.dataset.flt;$("fAss").value="";syncFilters();$("fAss").value=fa;syncFilters();PG=0;render();GOLIST=true;if(location.hash==="#questoes")route();else location.hash="#questoes";return true}
   if(t.dataset.cm){cm=new Date(cm.getFullYear(),cm.getMonth()+ +t.dataset.cm,1);homeCal();return true}
   if(t.dataset.day){selDay=selDay===t.dataset.day?"":t.dataset.day;homeCal();return true}
   if(t.dataset.tab){tab=t.dataset.tab;tabRender();return true}
@@ -753,14 +754,22 @@ function qHome(){
     var stt=!o.r?'Ainda não começou':l==="ok"?'Dominando · '+o.pa+'% de acerto':l==="w"?'Em andamento · '+o.pa+'% de acerto':'Ponto fraco · '+o.pa+'% de acerto';
     var subs=a[1].filter(function(s){return Q.some(function(q){return q.ass===s})});
     return '<button class="ar'+(AR===i?' on':'')+'" data-ar="'+i+'"><span class="art"><b>'+a[0]+'</b><span>'+o.n+'</span></span><span class="ars">'+subs.join(", ")+'</span><span class="track"><span class="fill '+l+'" style="width:'+p+'%"></span></span><span class="arst '+l+'">'+stt+'</span></button>'}).join("");
-  var fa=$("fAss"),cur=fa.value;fa.innerHTML='<option value="">Todos os assuntos de '+BNAME[BK].toLowerCase()+'</option>';
-  Q.map(function(q){return q.ass}).filter(function(a,i,r){return r.indexOf(a)===i&&(ELS[a]?"el":"ger")===BK}).sort(function(x,y){return x.localeCompare(y)}).forEach(function(a){var o=document.createElement("option");o.value=o.textContent=a;fa.appendChild(o)});
-  fa.value=cur&&(ELS[cur]?"el":"ger")===BK?cur:"";
-  var fp=$("fProva"),cp=fp.value;fp.innerHTML='<option value="">Todas as provas</option>';
-  Q.filter(function(q){return bank(q)===BK}).map(function(q){return q.prova}).filter(function(a,i,r){return r.indexOf(a)===i}).forEach(function(a){var o=document.createElement("option");o.value=o.textContent=a;fp.appendChild(o)});
-  fp.value=[].some.call(fp.options,function(o){return o.value===cp})?cp:"";
+  syncFilters();
   $("lstSum").textContent=AR!==null?'Lista: área '+AREAS[BK][AR][0]+' · filtros':'Ver lista completa e filtros ('+bankStats(BK).n.toLocaleString("pt-BR")+' questões de '+BNAME[BK].toLowerCase()+')';
 }
+function syncFilters(){
+  var fa=$("fAss"),fp=$("fProva"),s=$("fStat").value,ca=fa.value,cp=fp.value;
+  var inA=function(q){return AR===null||AREAS[BK][AR][1].indexOf(q.ass)>=0};
+  var base=Q.filter(function(q){return bank(q)===BK&&(!s||(st[q.n]||"none")===s)});
+  var aC={};base.forEach(function(q){if((!cp||q.prova===cp)&&inA(q))aC[q.ass]=(aC[q.ass]||0)+1});
+  if(ca&&!aC[ca]&&!base.some(function(q){return q.ass===ca&&(!cp||q.prova===cp)}))ca="";
+  var pC={},po=[];base.forEach(function(q){if(ca?q.ass===ca:inA(q)){if(!pC[q.prova]){pC[q.prova]=0;po.push(q.prova)}pC[q.prova]++}});
+  if(cp&&!pC[cp])cp="";
+  if(cp){aC={};base.forEach(function(q){if(q.prova===cp&&(ca?true:inA(q)))aC[q.ass]=(aC[q.ass]||0)+1});if(ca&&!aC[ca])aC[ca]=0}
+  var nm=AR!==null?'da área '+AREAS[BK][AR][0]:'de '+BNAME[BK].toLowerCase();
+  fa.innerHTML='<option value="">Todos os assuntos '+(cp?'desta prova':nm)+'</option>'+Object.keys(aC).sort(function(x,y){return x.localeCompare(y)}).map(function(a){return '<option value="'+esc(a)+'">'+a+' ('+aC[a]+')</option>'}).join("");
+  fp.innerHTML='<option value="">Todas as provas'+(ca?' com este assunto':'')+'</option>'+po.map(function(p){return '<option value="'+esc(p)+'">'+p+' ('+pC[p]+')</option>'}).join("");
+  fa.value=ca;fp.value=cp}
 /* ---- sessão ---- */
 var SES=null;
 function startSession(){if(!PREV||!PREV.qs.length)PREV=plan(SN,BK);SES={qs:PREV.qs.slice(),i:0,a:{},conf:null,b:BK,t0:Date.now(),done:false};location.hash="#sessao"}
@@ -838,7 +847,7 @@ document.addEventListener("change",function(e){var i=e.target.id;if(i==="uIncG")
   if(e.target.dataset&&e.target.dataset.af!==undefined){var a=e.target.dataset.af,L=assList().map(function(x){return x.a});if(!AF)AF=L.slice();
     if(e.target.checked){if(AF.indexOf(a)<0)AF.push(a)}else AF=AF.filter(function(x){return x!==a});if(AF.length===L.length)AF=null;saveAf();afRefresh();return}if(i==="uName"){PF.nome=e.target.value.trim().slice(0,40);savePf();userRender()}if(i==="uMeta"){PF.meta=Math.max(1,Math.min(100,parseInt(e.target.value,10)||5));savePf();userRender()}});
 document.addEventListener("click",onClick);
-["fProva","fAss","fStat"].forEach(function(i){$(i).addEventListener("change",function(){PG=0;render()})});
+["fProva","fAss","fStat"].forEach(function(i){$(i).addEventListener("change",function(){PG=0;syncFilters();render()})});
 $("fBusca").addEventListener("input",function(){PG=0;render()});
 $("lista").addEventListener("click",function(e){var t=e.target.closest("[data-pg]");if(!t||t.disabled)return;PG=+t.dataset.pg;render();var y=$("stats").getBoundingClientRect().top+window.scrollY-80;window.scrollTo({top:y,behavior:"smooth"})});
 window.addEventListener("hashchange",route);
