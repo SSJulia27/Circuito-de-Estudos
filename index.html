@@ -1,44 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}img.il{background:#fff;vertical-align:middle;border-radius:2px;padding:0 1px}
 .alt img.eq{max-width:100%;height:auto;background:#fff;padding:3px 6px;border-radius:4px;vertical-align:middle}
 </style></head><body>
-<style>
-html.lk body>*:not(#gate){display:none!important}
-#gate{display:none}html.lk #gate{display:flex;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:20px;background:#10181e;color:#e8eef2;font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
-#gate form{width:100%;max-width:380px;background:#18232b;border:1px solid #2b3a45;border-radius:14px;padding:28px 24px;display:flex;flex-direction:column;gap:14px}
-#gate .lg{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem}#gate .lg span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#3fb4d2;color:#06222b}
-#gate p{margin:0;color:#9aabb6;font-size:.95rem}#gate label{font-size:.85rem;color:#9aabb6;margin:0 0 -8px}
-#gate input[type=password]{box-sizing:border-box;width:100%;padding:12px;border:1px solid #2b3a45;border-radius:8px;background:#10181e;color:#e8eef2;font:inherit}
-#gate input[type=password]:focus{outline:3px solid #f0b92e;outline-offset:1px}
-#gate .ck{display:flex;align-items:center;gap:8px;margin:0;font-size:.9rem;color:#e8eef2;cursor:pointer}#gate .ck input{width:18px;height:18px;accent-color:#3fb4d2}
-#gate button{font:inherit;font-weight:700;padding:12px;border:0;border-radius:8px;background:#f0b92e;color:#1d1600;cursor:pointer;min-height:46px}
-#gate .gerr{color:#ff8a80;font-size:.9rem;min-height:1.3em}
-</style>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><form id="gateF" autocomplete="off">
-<div class="lg"><span aria-hidden="true">⚡</span><b id="gateT">Circuito de Estudos</b></div>
-<p>Digite a palavra de acesso para entrar.</p>
-<label for="gateP">Palavra de acesso</label>
-<input type="password" id="gateP" autocomplete="current-password" required>
-<label class="ck"><input type="checkbox" id="gateR" checked> Lembrar neste aparelho</label><p style="font-size:.82rem;margin-top:-6px">Desmarcado, a palavra será pedida toda vez que o site for aberto.</p>
-<button type="submit">Entrar</button><div class="gerr" id="gateE" role="alert"></div>
-</form></div>
-<script>
-(function(){
-var H="6a313c209ab5d304f2c98b18e5309319ea6d8ed102820962dd64a077c623f5d9",K="cq-gate-v1",ok=false;
-try{ok=localStorage.getItem(K)===H;sessionStorage.removeItem(K)}catch(e){}
-if(ok)return;
-document.documentElement.classList.add("lk");
-function sha256(a){function r(v,n){return v>>>n|v<<32-n}var M=Math.pow,W=M(2,32),i,j,res="",w=[],L,h=[],k=[],pl=0,pc={};for(var c=2;pl<64;c++){if(!pc[c]){for(i=0;i<313;i+=c)pc[i]=c;h[pl]=M(c,.5)*W|0;k[pl++]=M(c,1/3)*W|0}}
-a=unescape(encodeURIComponent(a));L=a.length*8;a+="\x80";while(a.length%64-56)a+="\x00";for(i=0;i<a.length;i++){j=a.charCodeAt(i);w[i>>2]|=j<<(3-i)%4*8}w[w.length]=L/W|0;w[w.length]=L;
-for(j=0;j<w.length;){var ww=w.slice(j,j+=16),oh=h;h=h.slice(0,8);for(i=0;i<64;i++){var w15=ww[i-15],w2=ww[i-2],a0=h[0],e=h[4],t1=h[7]+(r(e,6)^r(e,11)^r(e,25))+(e&h[5]^~e&h[6])+k[i]+(ww[i]=i<16?ww[i]:ww[i-16]+(r(w15,7)^r(w15,18)^w15>>>3)+ww[i-7]+(r(w2,17)^r(w2,19)^w2>>>10)|0),t2=(r(a0,2)^r(a0,13)^r(a0,22))+(a0&h[1]^a0&h[2]^h[1]&h[2]);h=[t1+t2|0].concat(h);h[4]=h[4]+t1|0}for(i=0;i<8;i++)h[i]=h[i]+oh[i]|0}
-for(i=0;i<8;i++)for(j=3;j+1;j--){var b=h[i]>>j*8&255;res+=(b<16?0:"")+b.toString(16)}return res}
-function norm(s){s=String(s||"");try{s=s.normalize("NFD").replace(/[̀-ͯ]/g,"")}catch(e){}return s.toLowerCase().replace(/\s+/g,"")}
-document.addEventListener("DOMContentLoaded",function(){var f=document.getElementById("gateF"),p=document.getElementById("gateP");p.focus();
-f.addEventListener("submit",function(ev){ev.preventDefault();
-if(sha256(norm(p.value))===H){try{if(document.getElementById("gateR").checked)localStorage.setItem(K,H);else localStorage.removeItem(K)}catch(e){}document.documentElement.classList.remove("lk");window.scrollTo(0,0)}
-else{document.getElementById("gateE").textContent="Palavra incorreta. Tente de novo.";p.select()}})});
-})();
-</script>
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -274,7 +236,7 @@ label.ck{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:.92re
 <body>
 <header><div class="wrap bar">
   <a class="logo" href="#inicio" style="text-decoration:none;color:inherit"><span>⚡</span> Circuito de Estudos</a>
-  <nav aria-label="Principal" id="nav"><a href="#inicio">Início</a><a href="#questoes">Questões</a><a href="#resumos">Resumos</a><a href="#concursos">Concursos</a><a href="#usuario">Minha página</a><button class="tt" id="tt" type="button" aria-label="Alternar tema claro/escuro">☀ Claro</button><button class="tt" id="gateOut" type="button" style="margin-left:8px" onclick="try{localStorage.removeItem('cq-gate-v1');sessionStorage.removeItem('cq-gate-v1')}catch(e){}location.reload()">Sair</button></nav>
+  <nav aria-label="Principal" id="nav"><a href="#inicio">Início</a><a href="#questoes">Questões</a><a href="#resumos">Resumos</a><a href="#concursos">Concursos</a><a href="#usuario">Minha página</a><button class="tt" id="tt" type="button" aria-label="Alternar tema claro/escuro">☀ Claro</button></nav>
 </div></header>
 
 <main class="wrap">
